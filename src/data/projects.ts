@@ -15,6 +15,8 @@ export interface Flagship {
   openIssues: number;
   license: string;
   repo: string;
+  /** The project's own website. */
+  site: string;
   language: string;
 }
 
@@ -31,6 +33,7 @@ export const flagships: Flagship[] = [
     openIssues: generated.projects.elephant.openIssues,
     license: generated.projects.elephant.license ?? 'AGPL-3.0',
     repo: `${org}/Elephant`,
+    site: 'https://elephant.commandlinecoding.in',
     language: 'Go',
   },
   {
@@ -45,6 +48,7 @@ export const flagships: Flagship[] = [
     openIssues: generated.projects.lipi.openIssues,
     license: generated.projects.lipi.license ?? 'MIT',
     repo: `${org}/lipi`,
+    site: 'https://lipi.commandlinecoding.in',
     language: 'C++',
   },
   {
@@ -59,6 +63,7 @@ export const flagships: Flagship[] = [
     openIssues: generated.projects.apex.openIssues,
     license: generated.projects.apex.license ?? 'MIT',
     repo: `${org}/Apex`,
+    site: 'https://apex.commandlinecoding.in',
     language: 'Rust',
   },
 ];
