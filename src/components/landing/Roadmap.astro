@@ -1,0 +1,28 @@
+---
+import { roadmap } from '../../data/projects';
+import { site } from '../../data/site';
+---
+
+<section class="section section--surface container" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="split">
+    <div class="roadmap__lead">
+      <div class="section-header">
+        <p class="eyebrow">03 / roadmap</p>
+        <h2 class="h2" id="roadmap-title">What is coming next.</h2>
+        <p class="sub">Taken from each project's milestones on GitHub. Dates are the targets set there.</p>
+      </div>
+      <a class="text-link" href={site.roadmapUrl} rel="noopener">See every roadmap on GitHub →</a>
+    </div>
+    <ol class="rows">
+      {roadmap.map((r) => (
+        <li class="roadmap-row">
+          <div class="roadmap-row__when"><span>{r.when}</span><span class="tag">{r.project}</span></div>
+          <div>
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

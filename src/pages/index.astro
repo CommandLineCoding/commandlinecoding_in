@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/landing/Hero.astro';
+import HowWeWork from '../components/landing/HowWeWork.astro';
+import Projects from '../components/landing/Projects.astro';
+import Roadmap from '../components/landing/Roadmap.astro';
+import Contribute from '../components/landing/Contribute.astro';
+import ContributorsPreview from '../components/landing/ContributorsPreview.astro';
+import Community from '../components/landing/Community.astro';
+import Support from '../components/landing/Support.astro';
+import { flagships } from '../data/projects';
+import { issues } from '../data/issues';
+import { site } from '../data/site';
+
+const title = 'Command Line Coding | Open-source apps built in public';
+const description = `Command Line Coding builds Elephant, Lipi, Apex, Axiom and more in public on GitHub. Plans are open issues, and ${issues.length} are marked for first-time contributors.`;
+
+const licenseUrl = (spdx: string) => `https://spdx.org/licenses/${spdx}.html`;
+const projectList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Command Line Coding projects',
+  itemListElement: flagships.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'SoftwareSourceCode',
+      name: p.name,
+      description: p.description,
+      codeRepository: p.repo,
+      programmingLanguage: p.language,
+      license: licenseUrl(p.license),
+      isAccessibleForFree: true,
+    },
+  })),
+};
+---
+
+<Base title={title} description={description} path="/" current="home" jsonLd={[projectList]}>
+  <Hero />
+  <HowWeWork />
+  <Projects />
+  <Roadmap />
+  <Contribute />
+  <ContributorsPreview />
+  <Community />
+  {site.showSupport && <Support />}
+</Base>

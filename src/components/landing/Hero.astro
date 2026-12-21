@@ -1,0 +1,62 @@
+---
+import { site, github, release } from '../../data/site';
+import { heroIssues, issues, issueUrl, issueRepoNames } from '../../data/issues';
+import { everyone } from '../../data/contributors';
+
+const stats = [
+  { value: String(github.publicRepos), label: 'public repositories' },
+  { value: String(github.mergedPullRequests), label: 'pull requests merged' },
+  { value: String(everyone.length), label: 'people with merged code' },
+  { value: release.version.slice(0, 3), label: `${release.name}, shipped ${release.shortDate}` },
+];
+const names = [...issueRepoNames];
+const repoList = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero__row">
+    <div class="hero__text">
+      <p class="announcement">
+        <span>{release.name} {release.version} released on {release.dateLabel}</span>
+        <a href={release.url} rel="noopener">Release notes →</a>
+      </p>
+      <a class="hero__handle" href={site.github} rel="noopener">{site.githubHandle}</a>
+      <h1 class="h1" id="hero-title">
+        Open-source apps and tools, <span class="accent">built in public</span>.
+      </h1>
+      <p class="lede">
+        Elephant is a private messenger, Lipi an offline document scanner, Apex an API client and
+        Axiom a small compiled language. Their plans are public GitHub issues, and {issues.length}
+        of those issues are marked for first-time contributors.
+      </p>
+      <div class="hero__buttons">
+        <a class="btn btn--primary" href="#contribute">Find your first issue</a>
+        <a class="btn" href="#projects">See the projects</a>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <p class="terminal__bar">$ gh issue list --label "good first issue"</p>
+      <ul>
+        {heroIssues.map((i) => (
+          <li>
+            <a class="issue" href={issueUrl(i)} rel="noopener">
+              <span class="issue__repo"><span class="tag">{i.repo}</span><span class="issue__num">#{i.number}</span></span>
+              <span class="issue__title">{i.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="terminal__foot">{issues.length} open, across {repoList}</p>
+    </div>
+  </div>
+
+  <dl class="stats">
+    {stats.map((s) => (
+      <div class="stat">
+        <dd class="stat__value">{s.value}</dd>
+        <dt class="stat__label">{s.label}</dt>
+      </div>
+    ))}
+  </dl>
+</section>

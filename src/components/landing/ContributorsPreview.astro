@@ -1,0 +1,25 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import Avatar from '../Avatar.astro';
+import { everyone, profileUrl } from '../../data/contributors';
+---
+
+<section class="section section--surface container" id="contributors" aria-labelledby="contributors-title">
+  <SectionHeader
+    eyebrow="05 / contributors"
+    title="People with merged pull requests."
+    sub="Across all repositories, with bots left out."
+    id="contributors-title"
+  />
+  <ul class="avatar-grid" style="margin-top:48px">
+    {everyone.map((c, i) => (
+      <li>
+        <a href={profileUrl(c.login)} rel="noopener">
+          <Avatar login={c.login} size={56} variant={i} />
+          <span>{c.login}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <a class="btn" href="/contributors/" style="margin-top:48px">See all contributors →</a>
+</section>

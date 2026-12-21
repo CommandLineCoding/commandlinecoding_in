@@ -1,0 +1,34 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import { site } from '../../data/site';
+
+const hasDiscord = Boolean(site.discordUrl);
+---
+
+<section class="section container" id="community" aria-labelledby="community-title">
+  <SectionHeader eyebrow="06 / community" title="Where we talk." id="community-title" />
+  <div class:list={['community', { 'community--with-main': hasDiscord }]} style="margin-top:48px">
+    {hasDiscord && (
+      <div class="community__main">
+        <p class="eyebrow">discord</p>
+        <h3>The Discord server</h3>
+        <p>Contributors ask questions and pick up issues there.</p>
+        <a class="btn btn--primary" href={site.discordUrl} rel="noopener">Join the Discord</a>
+      </div>
+    )}
+    <ul class="community__others">
+      <li>
+        <h3>GitHub Discussions</h3>
+        <p>Ideas and design questions that should stay findable.</p>
+        <a class="text-link" href={site.discussionsUrl} rel="noopener">Open →</a>
+      </li>
+      {site.instagramUrl && (
+        <li>
+          <h3>Instagram</h3>
+          <p>Short demos when something ships.</p>
+          <a class="text-link" href={site.instagramUrl} rel="noopener">Follow →</a>
+        </li>
+      )}
+    </ul>
+  </div>
+</section>
