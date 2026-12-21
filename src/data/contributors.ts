@@ -13,7 +13,7 @@ export const maintainer: Contributor & { name: string; role: string } = {
   role: 'founder and maintainer',
   since: 'May 2026',
   projects: ['elephant', 'lipi', 'apex', 'axiom', 'fashio', 'openspark'],
-  pullRequests: 259,
+  pullRequests: 260,
 };
 
 /** Merged pull requests per GitHub account, bots left out. Read on 21 Dec 2026.

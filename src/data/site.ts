@@ -32,7 +32,7 @@ export const nav = [
  *  (issues, contributors, outside PRs) are not stored here. */
 export const github = {
   publicRepos: 15,
-  mergedPullRequests: 313,
+  mergedPullRequests: 314,
   firstCommit: 'May 2026',
 } as const;
 
