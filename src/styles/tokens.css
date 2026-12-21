@@ -1,0 +1,56 @@
+/* Colour variables from the Figma collection "CLC colour". Dark is the default. */
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111214;
+  --surface-2: #18191c;
+  --border: #232428;
+  --text: #ededef;
+  --text-muted: #9a9ba3;
+  --accent: #4ade9a;
+  --accent-ink: #04140c;
+  --accent-soft: #0d2219;
+  --blue: #7cb8ff;
+  --blue-soft: #111c2b;
+  --amber: #f0b656;
+  --amber-soft: #231c10;
+
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --content-width: 1200px;
+  --gutter: 20px;
+  --nav-height: 61px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #fbfbf9;
+    --surface: #ffffff;
+    --surface-2: #f3f3f0;
+    --border: #e4e4e0;
+    --text: #111113;
+    --text-muted: #5d5e66;
+    --accent: #0f8a55;
+    --accent-ink: #ffffff;
+    --accent-soft: #e2f4ea;
+    --blue: #1f6fd1;
+    --blue-soft: #e4eefb;
+    --amber: #9a660a;
+    --amber-soft: #fbf0dc;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 40px;
+    --nav-height: 85px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: clamp(40px, 8.334vw, 120px);
+  }
+}
