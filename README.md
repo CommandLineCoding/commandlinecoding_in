@@ -13,7 +13,7 @@ npm run build     # writes the site to dist/
 npm run preview   # serves dist/
 ```
 
-Node 22.12 or newer is required.
+Node 22.23.4 or newer is required (`.nvmrc` pins Node 22).
 
 ## Where things are
 
@@ -45,11 +45,13 @@ GitHub login. Add one when you add a contributor.
 ## Deploying
 
 `.github/workflows/deploy.yml` type-checks and builds every push and pull request. Pushes to `main`
-also run `wrangler deploy`, which publishes `dist/` to Cloudflare. It needs two repository secrets:
+also run `wrangler deploy`, which publishes `dist/` to Cloudflare. The deploy step only runs in
+`CommandLineCoding/commandlinecoding_in`, so pushes to a fork build but never deploy. The org repository
+needs two secrets:
 
 ```sh
-gh secret set CLOUDFLARE_API_TOKEN
-gh secret set CLOUDFLARE_ACCOUNT_ID
+gh secret set CLOUDFLARE_API_TOKEN -R CommandLineCoding/commandlinecoding_in
+gh secret set CLOUDFLARE_ACCOUNT_ID -R CommandLineCoding/commandlinecoding_in
 ```
 
 If the Cloudflare project is also connected to this repository in the dashboard, turn that

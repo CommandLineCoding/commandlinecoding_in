@@ -33,7 +33,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Cloudflare
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.repository == 'CommandLineCoding/commandlinecoding_in' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
