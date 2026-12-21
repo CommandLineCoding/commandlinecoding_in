@@ -462,6 +462,12 @@ li + li > .issue {
     gap: 80px;
     align-items: start;
   }
+
+  /* Keep the heading in view while the rows beside it scroll. */
+  .split__lead {
+    position: sticky;
+    top: 32px;
+  }
 }
 
 .rows > li {
@@ -476,6 +482,13 @@ li + li > .issue {
 
 .evidence__tag {
   justify-self: start;
+  align-self: start;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+a.tag:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .evidence h3 {

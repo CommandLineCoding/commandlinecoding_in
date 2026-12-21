@@ -111,21 +111,25 @@ export const earlyIdeas = [
 export const howWeWork = [
   {
     project: 'elephant',
+    href: `${org}/Elephant`,
     title: 'Encrypted end to end',
     body: 'Chats and groups are end-to-end encrypted with the Signal Protocol, and each linked device has its own safety number.',
   },
   {
     project: 'lipi',
+    href: `${org}/lipi`,
     title: 'No network permission',
     body: 'The app never asks for network access. Its page detector reaches a median IoU of 0.98 and takes 15 ms a frame on a Snapdragon 865.',
   },
   {
     project: 'apex',
+    href: `${org}/Apex`,
     title: 'Decisions written down first',
     body: 'Each architecture choice is written up as an open decision record with a proposal, and anyone can push back on it.',
   },
   {
     project: 'axiom',
+    href: `${org}/project-axiom`,
     title: 'A lexer with no heap allocations',
     body: 'Tokens are slices of the source text, and parse errors come back as std::expected values.',
   },
