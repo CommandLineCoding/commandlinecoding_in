@@ -54,8 +54,8 @@ const repoList = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]
   <dl class="stats">
     {stats.map((s) => (
       <div class="stat">
-        <dd class="stat__value">{s.value}</dd>
         <dt class="stat__label">{s.label}</dt>
+        <dd class="stat__value">{s.value}</dd>
       </div>
     ))}
   </dl>

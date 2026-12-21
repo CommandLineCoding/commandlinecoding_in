@@ -64,8 +64,8 @@ const jsonLd = [
     <dl class="stats">
       {stats.map((s) => (
         <div class="stat">
-          <dd class:list={['stat__value', { 'stat__value--text': s.text }]}>{s.value}</dd>
           <dt class="stat__label">{s.label}</dt>
+          <dd class:list={['stat__value', { 'stat__value--text': s.text }]}>{s.value}</dd>
         </div>
       ))}
     </dl>
