@@ -1,0 +1,308 @@
+{
+  "fetchedAt": "2026-12-21T19:03:55.207Z",
+  "org": {
+    "publicRepos": 15,
+    "mergedPullRequests": 315,
+    "firstCommit": "May 2026"
+  },
+  "release": {
+    "name": "Elephant",
+    "version": "1.0.0",
+    "dateLabel": "16 Dec 2026",
+    "shortDate": "Dec 16",
+    "url": "https://github.com/CommandLineCoding/Elephant/releases/tag/v1.0.0"
+  },
+  "projects": {
+    "elephant": {
+      "openIssues": 78,
+      "license": "AGPL-3.0"
+    },
+    "lipi": {
+      "openIssues": 96,
+      "license": "MIT"
+    },
+    "apex": {
+      "openIssues": 336,
+      "license": "MIT"
+    }
+  },
+  "issues": [
+    {
+      "repo": "elephant",
+      "number": 184,
+      "title": "Add down migrations for 002–012",
+      "labels": [
+        "server",
+        "chore"
+      ],
+      "filters": [
+        "go"
+      ],
+      "hero": true,
+      "featured": true
+    },
+    {
+      "repo": "apex",
+      "number": 95,
+      "title": "Write README, CONTRIBUTING and architecture overview",
+      "labels": [
+        "docs"
+      ],
+      "filters": [
+        "docs"
+      ],
+      "hero": true,
+      "featured": true
+    },
+    {
+      "repo": "lipi",
+      "number": 44,
+      "title": "fastlane metadata and F-Droid submission",
+      "labels": [
+        "infra",
+        "chore"
+      ],
+      "filters": [
+        "docs"
+      ],
+      "hero": true,
+      "featured": true
+    },
+    {
+      "repo": "apex",
+      "number": 98,
+      "title": "Support HTTP methods including custom ones",
+      "labels": [
+        "core"
+      ],
+      "filters": [
+        "rust"
+      ],
+      "hero": true,
+      "featured": true
+    },
+    {
+      "repo": "lipi",
+      "number": 111,
+      "title": "Normalise Bengali and Devanagari digits in search and exports",
+      "labels": [
+        "ocr"
+      ],
+      "filters": [
+        "cpp"
+      ],
+      "hero": true,
+      "featured": true
+    },
+    {
+      "repo": "apex",
+      "number": 105,
+      "title": "Add API key auth (header or query)",
+      "labels": [
+        "core"
+      ],
+      "filters": [
+        "rust"
+      ],
+      "featured": true
+    },
+    {
+      "repo": "lipi",
+      "number": 120,
+      "title": "ID number validators: Aadhaar, PAN, IFSC, phone and email",
+      "labels": [
+        "ocr",
+        "privacy"
+      ],
+      "filters": [
+        "cpp"
+      ]
+    },
+    {
+      "repo": "apex",
+      "number": 106,
+      "title": "Add bearer token auth",
+      "labels": [
+        "core"
+      ],
+      "filters": [
+        "rust"
+      ]
+    },
+    {
+      "repo": "lipi",
+      "number": 132,
+      "title": "Home-screen shortcuts and a Quick Settings tile",
+      "labels": [
+        "android"
+      ],
+      "filters": [
+        "kotlin"
+      ]
+    },
+    {
+      "repo": "apex",
+      "number": 152,
+      "title": "Add exit codes and shell completions",
+      "labels": [
+        "cli"
+      ],
+      "filters": [
+        "rust"
+      ]
+    },
+    {
+      "repo": "lipi",
+      "number": 140,
+      "title": "Page numbers, headers and footers on export",
+      "labels": [
+        "export"
+      ],
+      "filters": []
+    },
+    {
+      "repo": "apex",
+      "number": 267,
+      "title": "Add HTTP Basic auth",
+      "labels": [
+        "core"
+      ],
+      "filters": [
+        "rust"
+      ]
+    },
+    {
+      "repo": "lipi",
+      "number": 167,
+      "title": "App icon from the logomark",
+      "labels": [
+        "android",
+        "design"
+      ],
+      "filters": [
+        "kotlin",
+        "design"
+      ]
+    },
+    {
+      "repo": "apex",
+      "number": 350,
+      "title": "Add apex init with starter templates",
+      "labels": [
+        "cli"
+      ],
+      "filters": [
+        "rust"
+      ]
+    }
+  ],
+  "contributors": [
+    {
+      "login": "mrsumanbiswas",
+      "pullRequests": 261,
+      "since": "May 2026",
+      "projects": [
+        "apex",
+        "axiom",
+        "elephant",
+        "fashio",
+        "lipi",
+        "openspark"
+      ]
+    },
+    {
+      "login": "ChandruWritesCode",
+      "pullRequests": 28,
+      "since": "Jun 2026",
+      "projects": [
+        "elephant"
+      ]
+    },
+    {
+      "login": "Golden-Eagle07",
+      "pullRequests": 8,
+      "since": "Jul 2026",
+      "projects": [
+        "elephant",
+        "fashio"
+      ]
+    },
+    {
+      "login": "jettysaivarun",
+      "pullRequests": 4,
+      "since": "Aug 2026",
+      "projects": [
+        "fashio"
+      ]
+    },
+    {
+      "login": "Dio77799",
+      "pullRequests": 3,
+      "since": "Nov 2026",
+      "projects": [
+        "elephant"
+      ]
+    },
+    {
+      "login": "Hamdan-harish",
+      "pullRequests": 3,
+      "since": "Jul 2026",
+      "projects": [
+        "elephant"
+      ]
+    },
+    {
+      "login": "pedrokGs",
+      "pullRequests": 1,
+      "since": "Aug 2026",
+      "projects": [
+        "elephant"
+      ]
+    },
+    {
+      "login": "vitor-correia",
+      "pullRequests": 1,
+      "since": "Nov 2026",
+      "projects": [
+        "elephant"
+      ]
+    }
+  ],
+  "recentlyMerged": [
+    {
+      "login": "Dio77799",
+      "title": "Panic wipe from the lock screen or settings",
+      "repo": "elephant",
+      "date": "Dec 13",
+      "url": "https://github.com/CommandLineCoding/Elephant/pull/492"
+    },
+    {
+      "login": "Dio77799",
+      "title": "Export your chats and account data",
+      "repo": "elephant",
+      "date": "Nov 30",
+      "url": "https://github.com/CommandLineCoding/Elephant/pull/482"
+    },
+    {
+      "login": "Dio77799",
+      "title": "Export what the server keeps about you",
+      "repo": "elephant",
+      "date": "Nov 29",
+      "url": "https://github.com/CommandLineCoding/Elephant/pull/469"
+    },
+    {
+      "login": "vitor-correia",
+      "title": "Prevent NewChatPage overflow in landscape with keyboard",
+      "repo": "elephant",
+      "date": "Nov 25",
+      "url": "https://github.com/CommandLineCoding/Elephant/pull/466"
+    },
+    {
+      "login": "jettysaivarun",
+      "title": "Google auth",
+      "repo": "fashio",
+      "date": "Aug 24",
+      "url": "https://github.com/CommandLineCoding/Fashio/pull/145"
+    }
+  ]
+}

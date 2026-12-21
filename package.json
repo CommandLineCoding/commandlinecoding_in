@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "data:refresh": "node scripts/fetch-github-data.mjs",
     "cf:dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },
