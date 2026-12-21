@@ -42,6 +42,20 @@ the same file is set to `true`.
 Contributor avatars are saved in `public/avatars` as 112 px WebP files named after the lowercase
 GitHub login. Add one when you add a contributor.
 
+## Mail addresses
+
+The addresses are set in `src/data/site.ts`. Each one needs a forwarding rule in Cloudflare Email
+Routing.
+
+| Address | Use |
+| --- | --- |
+| `info@commandlinecoding.in` | General questions, press and partnerships. Shown on the site. |
+| `security@commandlinecoding.in` | Vulnerability reports. Published in `/.well-known/security.txt`. |
+| `conduct@commandlinecoding.in` | Private code of conduct reports. |
+
+The `security.txt` file is built from the same config, and its expiry date moves forward on every
+build.
+
 ## Deploying
 
 `.github/workflows/deploy.yml` type-checks and builds every push and pull request. Pushes to `main`

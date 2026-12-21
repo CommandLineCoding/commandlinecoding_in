@@ -14,6 +14,10 @@ export const site = {
     'https://github.com/CommandLineCoding/Elephant/blob/main/CODE_OF_CONDUCT.md',
   securityUrl: 'https://github.com/CommandLineCoding/Elephant/blob/main/SECURITY.md',
   email: 'info@commandlinecoding.in',
+  /** Vulnerability reports. Published in /.well-known/security.txt. */
+  securityEmail: 'security@commandlinecoding.in',
+  /** Private code of conduct reports. */
+  conductEmail: 'conduct@commandlinecoding.in',
   youtubeUrl: 'https://www.youtube.com/@CommandLineCoding',
   instagramUrl: 'https://www.instagram.com/CommandLineCoding/',
   /** Set these when the links exist. Anything left empty is hidden from the pages. */
