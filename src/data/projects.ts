@@ -1,3 +1,5 @@
+import generated from './generated/github.json';
+
 const org = 'https://github.com/CommandLineCoding';
 
 export type ProjectStatus = 'shipped' | 'building' | 'planning';
@@ -26,8 +28,8 @@ export const flagships: Flagship[] = [
     description:
       'Private messenger. End-to-end encrypted chats and groups on the Signal Protocol, voice and video calls, and one account on up to five devices. You can run your own server.',
     tags: ['go', 'flutter', 'signal-protocol'],
-    openIssues: 78,
-    license: 'AGPL-3.0',
+    openIssues: generated.projects.elephant.openIssues,
+    license: generated.projects.elephant.license ?? 'AGPL-3.0',
     repo: `${org}/Elephant`,
     language: 'Go',
   },
@@ -40,8 +42,8 @@ export const flagships: Flagship[] = [
     description:
       'Offline document scanner for Android. Finds the page, straightens it, cleans it up and saves a PDF, all on the phone, with no network permission.',
     tags: ['c++', 'kotlin', 'on-device ml'],
-    openIssues: 96,
-    license: 'MIT',
+    openIssues: generated.projects.lipi.openIssues,
+    license: generated.projects.lipi.license ?? 'MIT',
     repo: `${org}/lipi`,
     language: 'C++',
   },
@@ -54,8 +56,8 @@ export const flagships: Flagship[] = [
     description:
       'API client in Rust. Requests live in plain text files in git and run from the terminal, your editor, a desktop app or an AI agent.',
     tags: ['rust', 'lsp', 'mcp'],
-    openIssues: 336,
-    license: 'MIT',
+    openIssues: generated.projects.apex.openIssues,
+    license: generated.projects.apex.license ?? 'MIT',
     repo: `${org}/Apex`,
     language: 'Rust',
   },

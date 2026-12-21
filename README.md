@@ -31,16 +31,32 @@ and every item is already in the HTML.
 
 ## Updating content
 
-Everything on the pages comes from `src/data`. The GitHub figures (repository count, merged pull
-requests, open issues, good first issues, contributor counts) were read on 21 Dec 2026 and are typed
-in by hand. Update them there when they change.
+Text such as project descriptions, the roadmap and the "how we work" rows is written by hand in
+`src/data`.
+
+The GitHub figures update themselves. `scripts/fetch-github-data.mjs` reads the public API and writes
+`src/data/generated/github.json`. It covers the repository count, merged pull requests, contributors
+and their counts, recently merged pull requests, open good first issues, open issue counts, licences
+and the latest Elephant release. The deploy workflow runs it before every build, and a daily
+schedule rebuilds the site so the numbers stay current. If GitHub cannot be reached, the build keeps
+the last saved file and still succeeds.
+
+To refresh the file locally:
+
+```sh
+GITHUB_TOKEN=$(gh auth token) npm run data:refresh
+```
+
+Two settings at the top of the script may need a change. `CORE_TEAM` lists the accounts that are not
+counted as "the community", and `PROJECT_KEY` maps repository names to project names. New contributor
+avatars are downloaded into `public/avatars` automatically.
 
 The contact email and the YouTube, Instagram and LinkedIn links are set in `src/data/site.ts`. The
 Discord link, `discordUrl`, is empty on purpose. Any link left empty is hidden from the pages. The support and sponsor sections stay hidden until `showSupport` in
 the same file is set to `true`.
 
 Contributor avatars are saved in `public/avatars` as 112 px WebP files named after the lowercase
-GitHub login. Add one when you add a contributor.
+GitHub login.
 
 ## Mail addresses
 
@@ -58,8 +74,8 @@ build.
 
 ## Deploying
 
-`.github/workflows/deploy.yml` type-checks and builds every push and pull request. Pushes to `main`
-also run `wrangler deploy`, which publishes `dist/` to Cloudflare. The deploy step only runs in
+`.github/workflows/deploy.yml` type-checks and builds every push and pull request, and once a day on a
+schedule. Pushes to `main` and the daily run also run `wrangler deploy`, which publishes `dist/` to Cloudflare. The deploy step only runs in
 `CommandLineCoding/commandlinecoding_in`, so pushes to a fork build but never deploy. The org repository
 needs two secrets:
 

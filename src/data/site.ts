@@ -1,3 +1,5 @@
+import generated from './generated/github.json';
+
 export const site = {
   name: 'Command Line Coding',
   url: 'https://commandlinecoding.in',
@@ -35,18 +37,11 @@ export const nav = [
   { label: 'Community', href: '/#community' },
 ] as const;
 
-/** Counts read from GitHub on 21 Dec 2026. Counts that can be worked out from the lists
- *  (issues, contributors, outside PRs) are not stored here. */
+/** Read from GitHub by scripts/fetch-github-data.mjs. The build refreshes this file every day. */
 export const github = {
-  publicRepos: 15,
-  mergedPullRequests: 314,
-  firstCommit: 'May 2026',
-} as const;
+  publicRepos: generated.org.publicRepos,
+  mergedPullRequests: generated.org.mergedPullRequests,
+  firstCommit: generated.org.firstCommit,
+};
 
-export const release = {
-  name: 'Elephant',
-  version: '1.0.0',
-  dateLabel: '16 Dec 2026',
-  shortDate: 'Dec 16',
-  url: 'https://github.com/CommandLineCoding/Elephant/releases/tag/v1.0.0',
-} as const;
+export const release = generated.release;
