@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import Avatar from '../components/Avatar.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import {
+  maintainer,
+  community,
+  everyone,
+  communityPullRequests,
+  filterProjects,
+  recentlyMerged,
+  waysToHelp,
+  profileUrl,
+} from '../data/contributors';
+import { github, site } from '../data/site';
+
+const title = 'Contributors | Command Line Coding';
+const description = `Everyone with a merged pull request across Command Line Coding's repositories: ${everyone.length} people and ${github.mergedPullRequests} merged pull requests, with counts from GitHub.`;
+
+const stats = [
+  { value: String(everyone.length), label: 'people with merged code', text: false },
+  { value: String(github.mergedPullRequests), label: 'pull requests merged', text: false },
+  { value: String(communityPullRequests), label: 'merged from the community', text: false },
+  { value: github.firstCommit, label: 'first commit', text: true },
+];
+
+const maxPrs = Math.max(...community.map((c) => c.pullRequests));
+const prLabel = (n: number) => `${n} pull ${n === 1 ? 'request' : 'requests'}`;
+const monthIndex = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const sinceKey = (since: string) => {
+  const [m, y] = since.split(' ');
+  return Number(y) * 100 + monthIndex.indexOf(m) + 1;
+};
+const askLine = site.discordUrl
+  ? 'Comment on a good first issue, then open a pull request. Questions go to Discord.'
+  : 'Comment on a good first issue, then open a pull request. Ask questions on the issue itself.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Command Line Coding contributors',
+    url: new URL('/contributors/', site.url).href,
+    description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Contributors', item: new URL('/contributors/', site.url).href },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/contributors/" current="contributors" jsonLd={jsonLd} compactFooter>
+  <section class="page-header container" aria-labelledby="page-title">
+    <div class="page-header__text">
+      <p class="eyebrow">contributors</p>
+      <h1 class="h1" id="page-title">Everyone who builds <span class="accent">Command Line Coding.</span></h1>
+      <p class="lede">Every name here has at least one merged pull request. The counts come from GitHub.</p>
+    </div>
+    <dl class="stats">
+      {stats.map((s) => (
+        <div class="stat">
+          <dd class:list={['stat__value', { 'stat__value--text': s.text }]}>{s.value}</dd>
+          <dt class="stat__label">{s.label}</dt>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section section--surface container" aria-labelledby="maintainers-title">
+    <SectionHeader eyebrow="01 / maintainers" title="Who reviews your pull request." id="maintainers-title" />
+    <div class="maintainers">
+      <article class="maintainer">
+        <div class="maintainer__who">
+          <Avatar login={maintainer.login} size={64} variant={0} />
+          <div>
+            <h3 class="maintainer__name"><a href={profileUrl(maintainer.login)} rel="noopener">{maintainer.name}</a></h3>
+            <p class="maintainer__handle">@{maintainer.login} · {maintainer.role}</p>
+          </div>
+        </div>
+        <ul class="tags">{maintainer.projects.map((p) => <li class="tag">{p}</li>)}</ul>
+        <p class="maintainer__count">{maintainer.pullRequests} merged pull requests</p>
+      </article>
+      <div class="callout">
+        <h3>Help maintain a project</h3>
+        <p>Regular contributors to one project can help review its pull requests and sort its issues.</p>
+        <a class="text-link" href="https://github.com/CommandLineCoding/Elephant/blob/main/CONTRIBUTING.md" rel="noopener">Read how it works →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="everyone-title" data-filter-group>
+    <SectionHeader eyebrow="02 / everyone" title="Contributors, most pull requests first." id="everyone-title" />
+
+    <div class="filter-bar">
+      <div class="chips" role="group" aria-label="Filter by project" hidden data-filter-bar>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All projects</button>
+        {filterProjects.map((p) => (
+          <button class="chip" type="button" data-filter={p.key} aria-pressed="false">{p.label}</button>
+        ))}
+      </div>
+      <div hidden data-sort-wrap>
+        <label class="visually-hidden" for="sort">Sort contributors</label>
+        <select class="sort" id="sort" data-sort>
+          <option value="prs">Sort: most pull requests</option>
+          <option value="newest">Sort: newest first</option>
+          <option value="name">Sort: name</option>
+        </select>
+      </div>
+    </div>
+
+    <ul class="cards" data-sortable>
+      {community.map((c, i) => (
+        <li
+          data-item
+          data-tags={c.projects.join(' ')}
+          data-prs={c.pullRequests}
+          data-since={sinceKey(c.since)}
+          data-name={c.login.toLowerCase()}
+        >
+          <a class="card" href={profileUrl(c.login)} rel="noopener">
+            <span class="card__who">
+              <Avatar login={c.login} size={44} variant={i + 1} />
+              <span>
+                <span class="card__login">{c.login}</span>
+                <span class="card__since" style="display:block">since {c.since}</span>
+              </span>
+            </span>
+            <span class="tags">{c.projects.map((p) => <span class="tag">{p}</span>)}</span>
+            <span class="card__count">
+              <span class="card__bar" style={`--w:${(c.pullRequests / maxPrs).toFixed(3)}`}></span>
+              {prLabel(c.pullRequests)}
+            </span>
+          </a>
+        </li>
+      ))}
+      <li data-pin-last>
+        <div class="card card--invite">
+          <h3>Your name here</h3>
+          <p>Get one pull request merged and this card is yours.</p>
+          <a class="text-link" href="/#contribute">Find a first issue →</a>
+        </div>
+      </li>
+    </ul>
+    <p class="empty" hidden data-empty>No outside contributors on this project yet. The first merged pull request puts you here.</p>
+    <p class="visually-hidden" role="status" data-status></p>
+    <p class="note">Commits that are not linked to a GitHub account, and bot pull requests, are left out.</p>
+  </section>
+
+  <section class="section section--surface container" aria-labelledby="recent-title">
+    <SectionHeader
+      eyebrow="03 / recently merged"
+      title="Recently merged."
+      sub="The latest pull requests merged from people outside the core team."
+      id="recent-title"
+    />
+    <ul class="recent">
+      {recentlyMerged.map((pr) => {
+        const idx = Math.max(0, community.findIndex((c) => c.login === pr.login)) + 1;
+        return (
+          <li>
+            <a href={pr.url} rel="noopener">
+              <span class="recent__who"><Avatar login={pr.login} size={28} variant={idx} />{pr.login}</span>
+              <span class="recent__title">{pr.title}</span>
+              <span class="recent__meta"><span class="tag">{pr.repo}</span>{pr.date}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="section container" aria-labelledby="ways-title">
+    <div class="split">
+      <div class="section-header">
+        <p class="eyebrow">04 / not only code</p>
+        <h2 class="h2" id="ways-title">Ways to help without writing code.</h2>
+      </div>
+      <ul class="ways">
+        {waysToHelp.map((w) => (
+          <li>
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
+            <span class="ways__where">{w.where}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface section--tight container" aria-labelledby="join-title">
+    <div class="join">
+      <div>
+        <h2 id="join-title">Getting on this page</h2>
+        <p>{askLine}</p>
+      </div>
+      <div class="join__buttons">
+        <a class="btn btn--primary" href="/#contribute">Find your first issue</a>
+        {site.discordUrl && <a class="btn" href={site.discordUrl} rel="noopener">Join the Discord</a>}
+      </div>
+    </div>
+  </section>
+
+  {site.showSupport && (
+    <section class="section section--tight container" aria-labelledby="sponsor-thanks-title">
+      <div class="support__card">
+        <span class="status status--planning">Coming soon</span>
+        <h2 id="sponsor-thanks-title" style="font-size:20px">Thanks to our sponsors</h2>
+        <p>When sponsorship opens, the people and companies who support the projects will be thanked here too.</p>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  import '../scripts/filters';
+</script>
