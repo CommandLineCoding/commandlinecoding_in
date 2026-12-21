@@ -35,8 +35,8 @@ Everything on the pages comes from `src/data`. The GitHub figures (repository co
 requests, open issues, good first issues, contributor counts) were read on 21 Dec 2026 and are typed
 in by hand. Update them there when they change.
 
-Two links are empty on purpose: `discordUrl` and `instagramUrl` in `src/data/site.ts`. Any link left
-empty is hidden from the pages. The support and sponsor sections stay hidden until `showSupport` in
+The contact email and the YouTube, Instagram and LinkedIn links are set in `src/data/site.ts`. The
+Discord link, `discordUrl`, is empty on purpose. Any link left empty is hidden from the pages. The support and sponsor sections stay hidden until `showSupport` in
 the same file is set to `true`.
 
 Contributor avatars are saved in `public/avatars` as 112 px WebP files named after the lowercase

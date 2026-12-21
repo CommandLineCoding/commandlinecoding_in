@@ -19,9 +19,13 @@ const communityLinks = [
 ];
 const moreLinks = [
   { label: 'GitHub', href: site.github },
+  { label: 'YouTube', href: site.youtubeUrl },
+  { label: 'Instagram', href: site.instagramUrl },
+  { label: 'LinkedIn', href: site.linkedinUrl },
+  { label: 'Email', href: `mailto:${site.email}` },
   { label: 'Roadmap', href: '/#roadmap' },
   ...(site.showSupport ? [{ label: 'Support', href: '/#support' }] : []),
-];
+].filter((l) => l.href);
 ---
 
 <footer class:list={['footer', { 'footer--compact': compact }]}>

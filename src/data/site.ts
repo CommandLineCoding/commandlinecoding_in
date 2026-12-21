@@ -13,9 +13,12 @@ export const site = {
   codeOfConductUrl:
     'https://github.com/CommandLineCoding/Elephant/blob/main/CODE_OF_CONDUCT.md',
   securityUrl: 'https://github.com/CommandLineCoding/Elephant/blob/main/SECURITY.md',
+  email: 'info@commandlinecoding.in',
+  youtubeUrl: 'https://www.youtube.com/@CommandLineCoding',
+  instagramUrl: 'https://www.instagram.com/CommandLineCoding/',
   /** Set these when the links exist. Anything left empty is hidden from the pages. */
   discordUrl: '',
-  instagramUrl: '',
+  linkedinUrl: 'https://www.linkedin.com/company/commandlinecoding/',
   /** The sponsorship sections stay hidden until sponsorship and the coffee link are set up. */
   showSupport: false,
 } as const;
