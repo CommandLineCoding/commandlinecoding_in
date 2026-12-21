@@ -1,0 +1,6 @@
+# Pages from the earlier version of the site
+/projects     /#projects       301
+/logs         /                301
+/logs/*       /                301
+/network      /contributors/   301
+/protocols    /#community      301

@@ -1,0 +1,23 @@
+---
+import { howWeWork } from '../../data/projects';
+---
+
+<section class="section section--surface section--tall container" aria-labelledby="how-title">
+  <div class="split">
+    <div class="section-header split__lead">
+      <p class="eyebrow">01 / how we work</p>
+      <h2 class="h2" id="how-title">What each project does today.</h2>
+    </div>
+    <ul class="rows">
+      {howWeWork.map((row) => (
+        <li class="evidence">
+          <a class="tag evidence__tag" href={row.href} rel="noopener" aria-label={`${row.project} on GitHub`}>{row.project}</a>
+          <div>
+            <h3>{row.title}</h3>
+            <p>{row.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

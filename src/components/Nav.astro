@@ -1,0 +1,48 @@
+---
+import { nav, site } from '../data/site';
+
+interface Props {
+  current?: 'home' | 'contributors' | 'none';
+}
+const { current = 'none' } = Astro.props;
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="logo" href="/" aria-label="Command Line Coding, home">
+      <span class="logo__mark" aria-hidden="true">&gt;_</span>
+      <span>command line coding</span>
+    </a>
+
+    <nav class="nav__menu" id="site-menu" aria-label="Main">
+      <ul class="nav__links">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.label === 'Contributors' && current === 'contributors' ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+        {site.discordUrl && (
+          <li class="nav__menu-only"><a href={site.discordUrl} rel="noopener">Discord ↗</a></li>
+        )}
+        <li class="nav__menu-only"><a href={site.github} rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav__end">
+      <div class="nav__cta">
+        {site.discordUrl && <a class="btn" href={site.discordUrl} rel="noopener">Discord</a>}
+        <a class="btn" href={site.github} rel="noopener">GitHub ↗</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="nav__toggle-open" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path class="nav__toggle-close" d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../scripts/nav';
+</script>

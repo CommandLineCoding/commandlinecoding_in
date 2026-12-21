@@ -1,59 +1,75 @@
-# CommandlinecodingIn
+# commandlinecoding.in
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+The website for [Command Line Coding](https://github.com/CommandLineCoding). It has two pages, the
+landing page and the contributors page, built with [Astro](https://astro.build) as plain static HTML.
+The design is in Figma, and the page layouts follow its 1440, 834 and 390 px frames.
 
-## Development server
+## Run it
 
-To start a local development server, run:
-
-```bash
-ng serve
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # writes the site to dist/
+npm run preview   # serves dist/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Node 22.23.4 or newer is required (`.nvmrc` pins Node 22).
 
-## Code scaffolding
+## Where things are
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Path | What it holds |
+| --- | --- |
+| `src/pages` | `index.astro`, `contributors.astro` and `404.astro` |
+| `src/components` | Page sections and shared pieces such as the nav and footer |
+| `src/data` | All text and numbers: projects, roadmap, issues, contributors, site links |
+| `src/styles` | `tokens.css` holds the colour variables (dark by default, light through `prefers-color-scheme`) |
+| `src/scripts` | Small scripts for the mobile menu, the issue filters and the contributor sort |
+| `public` | Icons, `og.png`, `robots.txt`, `_headers` and `_redirects` |
 
-```bash
-ng generate component component-name
+The pages work without JavaScript. The filters and sort controls stay hidden until the script runs,
+and every item is already in the HTML.
+
+## Updating content
+
+Everything on the pages comes from `src/data`. The GitHub figures (repository count, merged pull
+requests, open issues, good first issues, contributor counts) were read on 21 Dec 2026 and are typed
+in by hand. Update them there when they change.
+
+The contact email and the YouTube, Instagram and LinkedIn links are set in `src/data/site.ts`. The
+Discord link, `discordUrl`, is empty on purpose. Any link left empty is hidden from the pages. The support and sponsor sections stay hidden until `showSupport` in
+the same file is set to `true`.
+
+Contributor avatars are saved in `public/avatars` as 112 px WebP files named after the lowercase
+GitHub login. Add one when you add a contributor.
+
+## Mail addresses
+
+The addresses are set in `src/data/site.ts`. Each one needs a forwarding rule in Cloudflare Email
+Routing.
+
+| Address | Use |
+| --- | --- |
+| `info@commandlinecoding.in` | General questions, press and partnerships. Shown on the site. |
+| `security@commandlinecoding.in` | Vulnerability reports. Published in `/.well-known/security.txt`. |
+| `conduct@commandlinecoding.in` | Private code of conduct reports. |
+
+The `security.txt` file is built from the same config, and its expiry date moves forward on every
+build.
+
+## Deploying
+
+`.github/workflows/deploy.yml` type-checks and builds every push and pull request. Pushes to `main`
+also run `wrangler deploy`, which publishes `dist/` to Cloudflare. The deploy step only runs in
+`CommandLineCoding/commandlinecoding_in`, so pushes to a fork build but never deploy. The org repository
+needs two secrets:
+
+```sh
+gh secret set CLOUDFLARE_API_TOKEN -R CommandLineCoding/commandlinecoding_in
+gh secret set CLOUDFLARE_ACCOUNT_ID -R CommandLineCoding/commandlinecoding_in
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+If the Cloudflare project is also connected to this repository in the dashboard, turn that
+connection off so each push deploys once.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+To test the headers and redirects locally, run `npm run cf:dev`. `astro preview` ignores
+`public/_headers` and `public/_redirects`.

@@ -1,0 +1,71 @@
+---
+import { site } from '../data/site';
+import { flagships, otherProjects } from '../data/projects';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const projectLinks = [
+  ...flagships.map((p) => ({ label: p.name, href: p.repo })),
+  ...otherProjects.map((p) => ({ label: p.name, href: p.href })),
+];
+const communityLinks = [
+  { label: 'Contribute', href: '/#contribute' },
+  { label: 'Contributors', href: '/contributors/' },
+  { label: 'Code of conduct', href: site.codeOfConductUrl },
+  { label: 'Security', href: site.securityUrl },
+];
+const moreLinks = [
+  { label: 'GitHub', href: site.github },
+  { label: 'YouTube', href: site.youtubeUrl },
+  { label: 'Instagram', href: site.instagramUrl },
+  { label: 'LinkedIn', href: site.linkedinUrl },
+  { label: 'Email', href: `mailto:${site.email}` },
+  { label: 'Roadmap', href: '/#roadmap' },
+  ...(site.showSupport ? [{ label: 'Support', href: '/#support' }] : []),
+].filter((l) => l.href);
+---
+
+<footer class:list={['footer', { 'footer--compact': compact }]}>
+  <div class="container">
+    {!compact && (
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" href="/">
+            <span class="logo__mark" aria-hidden="true">&gt;_</span>
+            <span>command line coding</span>
+          </a>
+          <a class="footer__handle" href={site.github} rel="noopener">{site.githubHandle}</a>
+        </div>
+        <div class="footer__cols">
+          <nav class="footer__col" aria-labelledby="footer-projects">
+            <h2 id="footer-projects">Projects</h2>
+            <ul>{projectLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </nav>
+          <nav class="footer__col" aria-labelledby="footer-community">
+            <h2 id="footer-community">Community</h2>
+            <ul>{communityLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </nav>
+          <nav class="footer__col" aria-labelledby="footer-more">
+            <h2 id="footer-more">More</h2>
+            <ul>{moreLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </nav>
+        </div>
+      </div>
+    )}
+    <div class="footer__word" aria-hidden="true"><span>command line coding</span></div>
+    <div class="footer__bottom">
+      {compact ? (
+        <a class="logo" href="/">
+          <span class="logo__mark" aria-hidden="true">&gt;_</span>
+          <span>command line coding</span>
+        </a>
+      ) : (
+        <span>© 2026 Command Line Coding</span>
+      )}
+      <span>{compact ? '© 2026 Command Line Coding · ' : ''}Projects are MIT or AGPL-3.0 licensed.</span>
+    </div>
+  </div>
+</footer>
