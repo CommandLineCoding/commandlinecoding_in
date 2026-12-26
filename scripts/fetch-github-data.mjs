@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outFile = path.join(root, 'src/data/generated/github.json');
 const avatarDir = path.join(root, 'public/avatars');
+const sitesFile = path.join(root, 'src/data/project-sites.json');
 
 const ORG = 'CommandLineCoding';
 /** Accounts that count as the core team. Everyone else with a merged pull request is "the community". */
@@ -44,6 +45,19 @@ async function api(url) {
   const res = await fetch(url.startsWith('http') ? url : `https://api.github.com${url}`, { headers });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
   return res.json();
+}
+
+/** True when the address answers with a page. Tries twice so one slow reply does not hide a link. */
+async function isUp(url) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10000) });
+      if (res.status < 400) return true;
+    } catch {
+      /* no DNS record, or the connection failed */
+    }
+  }
+  return false;
 }
 
 async function paginate(url) {
@@ -163,6 +177,11 @@ async function main() {
     projects[key] = { openIssues: open.total_count, license: license?.license?.spdx_id ?? null };
   }
 
+  // Which project websites respond. A link to a site is only shown once its site is up.
+  const sites = JSON.parse(fs.readFileSync(sitesFile, 'utf8'));
+  const sitesLive = {};
+  for (const [key, url] of Object.entries(sites)) sitesLive[key] = await isUp(url);
+
   // Latest release
   const rel = await api(`/repos/${ORG}/${RELEASE_REPO}/releases/latest`);
 
@@ -181,6 +200,7 @@ async function main() {
       url: rel.html_url,
     },
     projects,
+    sitesLive,
     issues: orderedIssues,
     contributors,
     recentlyMerged,
