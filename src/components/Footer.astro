@@ -8,7 +8,7 @@ interface Props {
 const { compact = false } = Astro.props;
 
 const projectLinks = [
-  ...flagships.map((p) => ({ label: p.name, href: p.site })),
+  ...flagships.map((p) => ({ label: p.name, href: p.site ?? p.repo })),
   ...otherProjects.map((p) => ({ label: p.name, href: p.href })),
 ];
 const communityLinks = [

@@ -1,6 +1,10 @@
 import generated from './generated/github.json';
+import sites from './project-sites.json';
 
 const org = 'https://github.com/CommandLineCoding';
+
+/** A project website, or nothing until the site answers (checked on every build). */
+const siteIfLive = (key: keyof typeof sites) => (generated.sitesLive[key] ? sites[key] : undefined);
 
 export type ProjectStatus = 'shipped' | 'building' | 'planning';
 
@@ -15,8 +19,8 @@ export interface Flagship {
   openIssues: number;
   license: string;
   repo: string;
-  /** The project's own website. */
-  site: string;
+  /** The project's own website. Empty until the site is up. */
+  site?: string;
   language: string;
 }
 
@@ -24,7 +28,7 @@ export const flagships: Flagship[] = [
   {
     slug: 'elephant',
     name: 'Elephant',
-    version: '1.0.0',
+    version: generated.release.version,
     status: 'shipped',
     statusLabel: 'Shipped',
     description:
@@ -33,7 +37,7 @@ export const flagships: Flagship[] = [
     openIssues: generated.projects.elephant.openIssues,
     license: generated.projects.elephant.license ?? 'AGPL-3.0',
     repo: `${org}/Elephant`,
-    site: 'https://elephant.commandlinecoding.in',
+    site: siteIfLive('elephant'),
     language: 'Go',
   },
   {
@@ -48,7 +52,7 @@ export const flagships: Flagship[] = [
     openIssues: generated.projects.lipi.openIssues,
     license: generated.projects.lipi.license ?? 'MIT',
     repo: `${org}/lipi`,
-    site: 'https://lipi.commandlinecoding.in',
+    site: siteIfLive('lipi'),
     language: 'C++',
   },
   {
@@ -63,7 +67,7 @@ export const flagships: Flagship[] = [
     openIssues: generated.projects.apex.openIssues,
     license: generated.projects.apex.license ?? 'MIT',
     repo: `${org}/Apex`,
-    site: 'https://apex.commandlinecoding.in',
+    site: siteIfLive('apex'),
     language: 'Rust',
   },
 ];
@@ -76,6 +80,10 @@ export interface OtherProject {
   description: string;
   href: string;
   linkLabel: string;
+  /** Show the status pill only while the project's website is up. */
+  statusNeedsSite?: boolean;
+  /** True when the project's website answers. */
+  live?: boolean;
 }
 
 export const otherProjects: OtherProject[] = [
@@ -84,8 +92,10 @@ export const otherProjects: OtherProject[] = [
     status: 'shipped',
     statusLabel: 'live demo',
     description: 'Open-source fashion marketplace: React storefront, Django REST API.',
-    href: 'https://fashio.commandlinecoding.in',
+    href: siteIfLive('fashio') ?? `${org}/Fashio`,
     linkLabel: 'Open',
+    statusNeedsSite: true,
+    live: Boolean(siteIfLive('fashio')),
   },
   {
     name: 'Axiom',
@@ -100,9 +110,20 @@ export const otherProjects: OtherProject[] = [
     status: 'shipped',
     statusLabel: 'live',
     description: 'Turns raw ideas into structured technical blueprints before anyone writes code.',
-    // openspark.commandlinecoding.in has no DNS record yet, so link to the repository.
-    href: `${org}/OpenSpark`,
+    href: siteIfLive('openspark') ?? `${org}/OpenSpark`,
     linkLabel: 'Open',
+    statusNeedsSite: true,
+    live: Boolean(siteIfLive('openspark')),
+  },
+  {
+    name: 'Hopwise',
+    status: 'shipped',
+    statusLabel: 'live',
+    description: 'A network simulator that runs in the browser, for students of Computer Networks.',
+    href: siteIfLive('hopwise') ?? `${org}/hopwise`,
+    linkLabel: 'Open',
+    statusNeedsSite: true,
+    live: Boolean(siteIfLive('hopwise')),
   },
 ];
 
@@ -120,7 +141,7 @@ export const howWeWork = [
     project: 'elephant',
     href: `${org}/Elephant`,
     title: 'Encrypted end to end',
-    body: 'Chats and groups are end-to-end encrypted with the Signal Protocol, and each linked device has its own safety number.',
+    body: 'Chats and groups are end-to-end encrypted with the Signal Protocol, each linked device has its own safety number, and every message is padded before encryption so its size says less.',
   },
   {
     project: 'lipi',
@@ -156,16 +177,16 @@ export const roadmap = [
     body: 'On-device text recognition with measured error rates, and searchable PDFs.',
   },
   {
-    when: 'next',
+    when: 'v1.2.0',
     project: 'elephant',
-    title: 'Photos, files and voice messages',
-    body: 'Encrypted media, once the server has file storage.',
+    title: 'Its own look and every language',
+    body: "Elephant's own visual identity, built on design tokens, plus translations from the community.",
   },
   {
-    when: 'next',
+    when: 'v1.4.0',
     project: 'elephant',
-    title: 'Stories that disappear',
-    body: 'Status updates that delete themselves after 24 hours.',
+    title: 'Photos, files and voice messages',
+    body: 'Encrypted media and stories that disappear after 24 hours. Servers you run can turn on file storage.',
   },
   {
     when: 'v0.1',

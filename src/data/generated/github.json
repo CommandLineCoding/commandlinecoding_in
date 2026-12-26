@@ -1,30 +1,38 @@
 {
-  "fetchedAt": "2026-12-21T19:03:55.207Z",
+  "fetchedAt": "2026-12-26T19:44:48.740Z",
   "org": {
-    "publicRepos": 15,
-    "mergedPullRequests": 315,
+    "publicRepos": 17,
+    "mergedPullRequests": 408,
     "firstCommit": "May 2026"
   },
   "release": {
     "name": "Elephant",
-    "version": "1.0.0",
-    "dateLabel": "16 Dec 2026",
-    "shortDate": "Dec 16",
-    "url": "https://github.com/CommandLineCoding/Elephant/releases/tag/v1.0.0"
+    "version": "1.1.0",
+    "dateLabel": "25 Dec 2026",
+    "shortDate": "Dec 25",
+    "url": "https://github.com/CommandLineCoding/Elephant/releases/tag/v1.1.0"
   },
   "projects": {
     "elephant": {
-      "openIssues": 78,
+      "openIssues": 82,
       "license": "AGPL-3.0"
     },
     "lipi": {
-      "openIssues": 96,
+      "openIssues": 89,
       "license": "MIT"
     },
     "apex": {
       "openIssues": 336,
       "license": "MIT"
     }
+  },
+  "sitesLive": {
+    "elephant": true,
+    "lipi": true,
+    "apex": false,
+    "fashio": true,
+    "openspark": false,
+    "hopwise": true
   },
   "issues": [
     {
@@ -69,6 +77,20 @@
       "featured": true
     },
     {
+      "repo": "elephant",
+      "number": 548,
+      "title": "Tests for the CORS middleware",
+      "labels": [
+        "server",
+        "chore"
+      ],
+      "filters": [
+        "go"
+      ],
+      "hero": true,
+      "featured": true
+    },
+    {
       "repo": "apex",
       "number": 98,
       "title": "Support HTTP methods including custom ones",
@@ -91,8 +113,19 @@
       "filters": [
         "cpp"
       ],
-      "hero": true,
       "featured": true
+    },
+    {
+      "repo": "elephant",
+      "number": 549,
+      "title": "Tests for the sign-in guard (AuthGuard)",
+      "labels": [
+        "server",
+        "chore"
+      ],
+      "filters": [
+        "go"
+      ]
     },
     {
       "repo": "apex",
@@ -103,8 +136,7 @@
       ],
       "filters": [
         "rust"
-      ],
-      "featured": true
+      ]
     },
     {
       "repo": "lipi",
@@ -116,6 +148,18 @@
       ],
       "filters": [
         "cpp"
+      ]
+    },
+    {
+      "repo": "elephant",
+      "number": 550,
+      "title": "Tests for password hashing and token hashing",
+      "labels": [
+        "server",
+        "chore"
+      ],
+      "filters": [
+        "go"
       ]
     },
     {
@@ -141,6 +185,19 @@
       ]
     },
     {
+      "repo": "elephant",
+      "number": 551,
+      "title": "Format the server's Go files and check formatting in CI",
+      "labels": [
+        "infra",
+        "server",
+        "chore"
+      ],
+      "filters": [
+        "go"
+      ]
+    },
+    {
       "repo": "apex",
       "number": 152,
       "title": "Add exit codes and shell completions",
@@ -159,6 +216,17 @@
         "export"
       ],
       "filters": []
+    },
+    {
+      "repo": "elephant",
+      "number": 552,
+      "title": "A troubleshooting guide",
+      "labels": [
+        "chore"
+      ],
+      "filters": [
+        "docs"
+      ]
     },
     {
       "repo": "apex",
@@ -199,7 +267,7 @@
   "contributors": [
     {
       "login": "mrsumanbiswas",
-      "pullRequests": 261,
+      "pullRequests": 344,
       "since": "May 2026",
       "projects": [
         "apex",
@@ -228,19 +296,19 @@
       ]
     },
     {
+      "login": "Dio77799",
+      "pullRequests": 4,
+      "since": "Nov 2026",
+      "projects": [
+        "elephant"
+      ]
+    },
+    {
       "login": "jettysaivarun",
       "pullRequests": 4,
       "since": "Aug 2026",
       "projects": [
         "fashio"
-      ]
-    },
-    {
-      "login": "Dio77799",
-      "pullRequests": 3,
-      "since": "Nov 2026",
-      "projects": [
-        "elephant"
       ]
     },
     {
@@ -271,6 +339,13 @@
   "recentlyMerged": [
     {
       "login": "Dio77799",
+      "title": "Set up gen-l10n and move the broadcast screens to it",
+      "repo": "elephant",
+      "date": "Dec 25",
+      "url": "https://github.com/CommandLineCoding/Elephant/pull/553"
+    },
+    {
+      "login": "Dio77799",
       "title": "Panic wipe from the lock screen or settings",
       "repo": "elephant",
       "date": "Dec 13",
@@ -296,13 +371,6 @@
       "repo": "elephant",
       "date": "Nov 25",
       "url": "https://github.com/CommandLineCoding/Elephant/pull/466"
-    },
-    {
-      "login": "jettysaivarun",
-      "title": "Google auth",
-      "repo": "fashio",
-      "date": "Aug 24",
-      "url": "https://github.com/CommandLineCoding/Fashio/pull/145"
     }
   ]
 }
