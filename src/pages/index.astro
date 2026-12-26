@@ -27,7 +27,7 @@ const projectList = {
       '@type': 'SoftwareSourceCode',
       name: p.name,
       description: p.description,
-      url: p.site,
+      url: p.site ?? p.repo,
       codeRepository: p.repo,
       programmingLanguage: p.language,
       license: licenseUrl(p.license),
