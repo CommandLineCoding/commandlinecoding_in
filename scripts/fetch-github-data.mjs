@@ -47,17 +47,33 @@ async function api(url) {
   return res.json();
 }
 
-/** True when the address answers with a page. Tries twice so one slow reply does not hide a link. */
-async function isUp(url) {
-  for (let attempt = 0; attempt < 2; attempt++) {
+/**
+ * Decides whether a project website is up and returns the reason, for the build log.
+ * - A page that answers, or a Cloudflare 403/429 (the site exists but blocks this request): live.
+ * - No DNS record, or a 404 or server error that repeats: not live.
+ * - Anything unclear, such as a timeout: keep the value from the last saved data, so one bad
+ *   request from the build machine does not hide a working link.
+ */
+async function checkSite(url, previous) {
+  let note = 'no answer';
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10000) });
-      if (res.status < 400) return true;
-    } catch {
-      /* no DNS record, or the connection failed */
+      const res = await fetch(url, {
+        redirect: 'follow',
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; commandlinecoding-site-build)' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.status < 400) return { live: true, note: String(res.status) };
+      if (res.status === 403 || res.status === 429) return { live: true, note: `${res.status}, blocked but the site exists` };
+      note = String(res.status);
+    } catch (err) {
+      const code = err.cause?.code ?? err.name;
+      if (code === 'ENOTFOUND') return { live: false, note: 'no DNS record' };
+      note = `unclear (${code})`;
     }
   }
-  return false;
+  if (note.startsWith('unclear')) return { live: previous ?? false, note: `${note}, keeping the last saved value` };
+  return { live: false, note };
 }
 
 async function paginate(url) {
@@ -180,7 +196,12 @@ async function main() {
   // Which project websites respond. A link to a site is only shown once its site is up.
   const sites = JSON.parse(fs.readFileSync(sitesFile, 'utf8'));
   const sitesLive = {};
-  for (const [key, url] of Object.entries(sites)) sitesLive[key] = await isUp(url);
+  const previousLive = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')).sitesLive ?? {} : {};
+  for (const [key, url] of Object.entries(sites)) {
+    const result = await checkSite(url, previousLive[key]);
+    sitesLive[key] = result.live;
+    console.log(`site check: ${key} ${result.live ? 'live' : 'not live'} (${result.note})`);
+  }
 
   // Latest release
   const rel = await api(`/repos/${ORG}/${RELEASE_REPO}/releases/latest`);
