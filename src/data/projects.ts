@@ -9,7 +9,7 @@ const siteIfLive = (key: keyof typeof sites) => (generated.sitesLive[key] ? site
 export type ProjectStatus = 'shipped' | 'building' | 'planning';
 
 export interface Flagship {
-  slug: 'elephant' | 'lipi' | 'apex';
+  slug: 'elephant' | 'lipi' | 'apex' | 'hopwise';
   name: string;
   version: string;
   status: ProjectStatus;
@@ -22,6 +22,10 @@ export interface Flagship {
   /** The project's own website. Empty until the site is up. */
   site?: string;
   language: string;
+  /** Show as a full-width card. */
+  wide?: boolean;
+  /** On wide screens, put the picture on the right. */
+  flip?: boolean;
 }
 
 export const flagships: Flagship[] = [
@@ -39,6 +43,7 @@ export const flagships: Flagship[] = [
     repo: `${org}/Elephant`,
     site: siteIfLive('elephant'),
     language: 'Go',
+    wide: true,
   },
   {
     slug: 'lipi',
@@ -69,6 +74,23 @@ export const flagships: Flagship[] = [
     repo: `${org}/Apex`,
     site: siteIfLive('apex'),
     language: 'Rust',
+  },
+  {
+    slug: 'hopwise',
+    name: 'Hopwise',
+    version: 'v0.1.0',
+    status: 'shipped',
+    statusLabel: 'Live',
+    description:
+      'Network simulator that runs in the browser, for students of Computer Networks. Build a lab from PCs, switches and routers, then step through ARP, routing, DHCP and TCP frame by frame. No account and no server.',
+    tags: ['rust', 'svelte', 'webassembly'],
+    openIssues: generated.projects.hopwise.openIssues,
+    license: generated.projects.hopwise.license ?? 'MIT',
+    repo: `${org}/hopwise`,
+    site: siteIfLive('hopwise'),
+    language: 'Rust',
+    wide: true,
+    flip: true,
   },
 ];
 
@@ -114,16 +136,6 @@ export const otherProjects: OtherProject[] = [
     linkLabel: 'Open',
     statusNeedsSite: true,
     live: Boolean(siteIfLive('openspark')),
-  },
-  {
-    name: 'Hopwise',
-    status: 'shipped',
-    statusLabel: 'live',
-    description: 'A network simulator that runs in the browser, for students of Computer Networks.',
-    href: siteIfLive('hopwise') ?? `${org}/hopwise`,
-    linkLabel: 'Open',
-    statusNeedsSite: true,
-    live: Boolean(siteIfLive('hopwise')),
   },
 ];
 
