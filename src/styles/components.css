@@ -594,6 +594,10 @@ a.tag:hover {
   background: var(--amber-soft);
 }
 
+.project__media--hopwise {
+  background: var(--surface-2);
+}
+
 .project__body {
   display: flex;
   flex-direction: column;
@@ -687,6 +691,12 @@ a.tag:hover {
 
   .project--wide .project__body {
     padding: 40px;
+  }
+
+  .project--flip .project__media {
+    order: 2;
+    border-right: 0;
+    border-left: 1px solid var(--border);
   }
 
   .project--wide .project__name h3 {

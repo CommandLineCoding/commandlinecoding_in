@@ -3,9 +3,10 @@ import SectionHeader from '../SectionHeader.astro';
 import ElephantIllo from './ElephantIllo.astro';
 import LipiIllo from './LipiIllo.astro';
 import ApexIllo from './ApexIllo.astro';
+import HopwiseIllo from './HopwiseIllo.astro';
 import { flagships, otherProjects, earlyIdeas } from '../../data/projects';
 
-const illos = { elephant: ElephantIllo, lipi: LipiIllo, apex: ApexIllo };
+const illos = { elephant: ElephantIllo, lipi: LipiIllo, apex: ApexIllo, hopwise: HopwiseIllo };
 ---
 
 <section class="section container" id="projects" aria-labelledby="projects-title">
@@ -21,7 +22,7 @@ const illos = { elephant: ElephantIllo, lipi: LipiIllo, apex: ApexIllo };
       {flagships.map((p) => {
         const Illo = illos[p.slug];
         return (
-          <article class:list={['project', { 'project--wide': p.slug === 'elephant' }]} aria-labelledby={`project-${p.slug}`}>
+          <article class:list={['project', { 'project--wide': p.wide, 'project--flip': p.flip }]} aria-labelledby={`project-${p.slug}`}>
             <div class={`project__media project__media--${p.slug}`}>
               <Illo />
             </div>
@@ -29,14 +30,14 @@ const illos = { elephant: ElephantIllo, lipi: LipiIllo, apex: ApexIllo };
               <div class="project__title">
                 <div class="project__name">
                   <h3 id={`project-${p.slug}`}>{p.name}</h3>
-                  <span class="project__version">{p.version}</span>
+                  {p.version && <span class="project__version">{p.version}</span>}
                 </div>
                 <span class={`status status--${p.status}`}>{p.statusLabel}</span>
               </div>
               <p class="project__desc">{p.description}</p>
               <ul class="tags">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
               <div class="project__foot">
-                <span class="project__meta">{p.openIssues} open issues · {p.license}</span>
+                <span class="project__meta">{p.openIssues > 0 ? `${p.openIssues} open issues · ${p.license}` : p.license}</span>
                 <span class="project__links">
                   {p.site && <a class="text-link" href={p.site} rel="noopener" aria-label={`${p.name} website`}>Website →</a>}
                   <a class="text-link" href={p.repo} rel="noopener" aria-label={`${p.name} on GitHub`}>GitHub →</a>

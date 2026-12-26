@@ -30,7 +30,7 @@ const PROJECT_KEY = {
   OpenSpark: 'openspark',
 };
 /** Repositories whose open issues and licence are shown on the project cards. */
-const FLAGSHIPS = { elephant: 'Elephant', lipi: 'lipi', apex: 'Apex' };
+const FLAGSHIPS = { elephant: 'Elephant', lipi: 'lipi', apex: 'Apex', hopwise: 'hopwise' };
 const RELEASE_REPO = 'Elephant';
 
 const token = process.env.GITHUB_TOKEN;
