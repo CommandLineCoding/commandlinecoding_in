@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-26T19:51:26.807Z",
+  "fetchedAt": "2026-12-26T19:57:21.000Z",
   "org": {
     "publicRepos": 17,
-    "mergedPullRequests": 409,
+    "mergedPullRequests": 410,
     "firstCommit": "May 2026"
   },
   "release": {
@@ -23,6 +23,10 @@
     },
     "apex": {
       "openIssues": 336,
+      "license": "MIT"
+    },
+    "hopwise": {
+      "openIssues": 0,
       "license": "MIT"
     }
   },
@@ -267,7 +271,7 @@
   "contributors": [
     {
       "login": "mrsumanbiswas",
-      "pullRequests": 345,
+      "pullRequests": 346,
       "since": "May 2026",
       "projects": [
         "apex",
