@@ -9,7 +9,7 @@ const siteIfLive = (key: keyof typeof sites) => (generated.sitesLive[key] ? site
 export type ProjectStatus = 'shipped' | 'building' | 'planning';
 
 export interface Flagship {
-  slug: 'elephant' | 'lipi' | 'apex' | 'hopwise';
+  slug: 'elephant' | 'lipi' | 'apex';
   name: string;
   version: string;
   status: ProjectStatus;
@@ -74,23 +74,6 @@ export const flagships: Flagship[] = [
     repo: `${org}/Apex`,
     site: siteIfLive('apex'),
     language: 'Rust',
-  },
-  {
-    slug: 'hopwise',
-    name: 'Hopwise',
-    version: 'v0.1.0',
-    status: 'shipped',
-    statusLabel: 'Live',
-    description:
-      'Network simulator that runs in the browser, for students of Computer Networks. Build a lab from PCs, switches and routers, then step through ARP, routing, DHCP and TCP frame by frame. No account and no server.',
-    tags: ['rust', 'svelte', 'webassembly'],
-    openIssues: generated.projects.hopwise.openIssues,
-    license: generated.projects.hopwise.license ?? 'MIT',
-    repo: `${org}/hopwise`,
-    site: siteIfLive('hopwise'),
-    language: 'Rust',
-    wide: true,
-    flip: true,
   },
 ];
 

@@ -594,10 +594,6 @@ a.tag:hover {
   background: var(--amber-soft);
 }
 
-.project__media--hopwise {
-  background: var(--surface-2);
-}
-
 .project__body {
   display: flex;
   flex-direction: column;

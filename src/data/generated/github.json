@@ -24,10 +24,6 @@
     "apex": {
       "openIssues": 336,
       "license": "MIT"
-    },
-    "hopwise": {
-      "openIssues": 0,
-      "license": "MIT"
     }
   },
   "sitesLive": {
@@ -35,8 +31,7 @@
     "lipi": true,
     "apex": false,
     "fashio": true,
-    "openspark": false,
-    "hopwise": true
+    "openspark": false
   },
   "issues": [
     {
